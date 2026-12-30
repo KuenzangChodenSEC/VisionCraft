@@ -1,0 +1,170 @@
+{
+  "mode": "live",
+  "project_dir": "/workspace/app-gsqvqvdc0fsx",
+  "schemas": [
+    "public"
+  ],
+  "frontend_dirs": [
+    "src"
+  ],
+  "limitations": [
+    "Checks the deployed database after push, not pending migration files.",
+    "Policy cycles are structural risks for the listed roles, not proof of a runtime 42P17.",
+    "Function bodies, view expansion and dynamic SQL are not traversed by the custom cycle check.",
+    "PostgREST embed checks scan literal frontend query chains and the deployed catalog; dynamic selects and pending migrations are not covered.",
+    "Static checks do not replace feature and permission tests with real user sessions."
+  ],
+  "native": {
+    "status": "passed",
+    "returncode": 0,
+    "findings": []
+  },
+  "custom": {
+    "status": "findings",
+    "findings": [
+      {
+        "code": "VIEW_OWNER_PERMISSIONS",
+        "severity": "warning",
+        "message": "View uses owner permissions; review underlying grants and RLS",
+        "view": "public.public_profiles",
+        "owner": "postgres"
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.profiles",
+        "policy": "Admins have full access to profiles",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.characters",
+        "policy": "Admins manage all characters",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.generations",
+        "policy": "Admins manage all generations",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.projects",
+        "policy": "Admins manage all projects",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.saved_prompts",
+        "policy": "Admins manage all saved prompts",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.likes",
+        "policy": "Admins manage all likes",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "INDIRECT_POLICY_REVIEW",
+        "severity": "warning",
+        "message": "Dependency needs manual review outside the direct-table cycle check",
+        "table": "public.showcase_items",
+        "policy": "Admins manage showcase",
+        "outside_relation_ids": [],
+        "views": [],
+        "functions": [
+          "public.get_user_role(uid uuid)"
+        ],
+        "subquery_without_relation_ids": false
+      },
+      {
+        "code": "FK_INDEX_REVIEW",
+        "severity": "warning",
+        "message": "No valid non-partial btree index with all FK columns as its leading keys",
+        "table": "public.generations",
+        "constraint": "generations_character_id_fkey",
+        "columns": [
+          "character_id"
+        ]
+      }
+    ],
+    "counts": {
+      "relations": 8,
+      "policies": 21,
+      "functions": 5
+    }
+  },
+  "postgrest_embed": {
+    "status": "passed",
+    "findings": [],
+    "scanned": {
+      "files": 118,
+      "files_with_queries": 13,
+      "chains": 30,
+      "embeds": 0,
+      "skipped_dynamic": 4,
+      "skipped_unused_scaffold_auth": [],
+      "scan_ms": 30.41
+    },
+    "checked": {
+      "columns_checked": 6,
+      "embeds_checked": 0,
+      "hints_checked": 0,
+      "relations_checked": 0,
+      "code_files": 123,
+      "types_file": "src/types/database.types.ts"
+    },
+    "limitations": [
+      "Static scan of literal `.from('table').select('...')` chains and write-only insert/update/upsert/delete chains; dynamic table names, variable-held select strings and template literals with substitutions are skipped and counted.",
+      "Frontend column checks cover plain select items; computed aliases, casts and JSON paths are not verified.",
+      "The catalog reflects the deployed database, not pending migrations.",
+      "A passing report does not replace real-session query and RLS testing."
+    ]
+  },
+  "exit_code": 0,
+  "generated_at": "2026-12-29T11:29:43.503650+00:00",
+  "report_file": "/workspace/app-gsqvqvdc0fsx/tasks/verification/db-lint.json"
+}
